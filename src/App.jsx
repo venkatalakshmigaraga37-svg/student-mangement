@@ -550,4 +550,4 @@ function resetForm() {
   );
 }
 
-export default App;
+export def
