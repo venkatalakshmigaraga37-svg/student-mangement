@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import './App.css';
 
@@ -33,7 +32,7 @@ function App() {
   const [message, setMessage] = useState('');
   const [activePage, setActivePage] = useState('students');
 
-  // GET students
+  // GET: Fetch students from Spring Boot
   async function fetchStudents() {
     try {
       setLoading(true);
@@ -68,12 +67,14 @@ function App() {
   }
 
   // Reset form
-  function resetForm() {
-    setFormData(initialForm);
-    setEditId(null);
-  }
+  
+function resetForm() {
+  setFormData(initialForm);
+  setEditId(null);
+}
 
-  // POST / PUT student
+
+  // POST / PUT: Save or update student
   async function handleSubmit(event) {
     event.preventDefault();
 
@@ -82,7 +83,7 @@ function App() {
 
     try {
       const response = await fetch(url, {
-        method,
+        method: method,
         headers: {
           'Content-Type': 'application/json'
         },
@@ -108,7 +109,7 @@ function App() {
     }
   }
 
-  // Edit student
+  // Load student details into form for editing
   function handleEdit(student) {
     setFormData({
       name: student.name || '',
@@ -126,7 +127,7 @@ function App() {
     });
   }
 
-  // DELETE student
+  // DELETE: Remove student
   async function handleDelete(id) {
     const confirmed = window.confirm(
       'Are you sure you want to delete this student?'
@@ -150,7 +151,7 @@ function App() {
     }
   }
 
-  // Search
+  // Search by name or email
   const filteredStudents = students.filter((student) => {
     const searchText = search.toLowerCase();
 
@@ -189,7 +190,6 @@ function App() {
     }
   }
 
-  // Open add form
   function openAddForm() {
     resetForm();
     setActivePage('add');
@@ -209,7 +209,7 @@ function App() {
           <div className="brand-icon">🎓</div>
 
           <div>
-            <h2>student-mangement</h2>
+            <h2>Student Management</h2>
             <span>System</span>
           </div>
         </div>
@@ -261,7 +261,7 @@ function App() {
           {/* PAGE TITLE */}
           <section className="page-heading">
             <div>
-              <h1>student-mangement</h1>
+              <h1>Student Management</h1>
               <p>Manage your students easily and efficiently</p>
             </div>
 
@@ -279,10 +279,10 @@ function App() {
             </div>
           )}
 
-          {/* ADD / EDIT FORM */}
+          {/* ADD / EDIT STUDENT FORM */}
           <section className="form-card" id="student-form">
 
-            <h2>{editId ? 'Edit Student' : 'Add Student'}</h2>
+            <h2>Add / Edit Student</h2>
 
             <form onSubmit={handleSubmit}>
 
@@ -385,13 +385,11 @@ function App() {
           {/* ABOUT SECTION */}
           {activePage === 'about' && (
             <section className="about-card">
-              <h2>About student-mangement System</h2>
-
+              <h2>About Student Management System</h2>
               <p>
                 This application helps manage student records, including
                 student names, email addresses, phone numbers and courses.
               </p>
-
               <p>
                 Built using React, Bootstrap, Spring Boot and MySQL.
               </p>
@@ -543,7 +541,7 @@ function App() {
 
           {/* FOOTER */}
           <footer className="app-footer">
-            © 2025 student-mangement. Built with React & Spring Boot.
+            © 2025 Student Management System. Built with React & Spring Boot.
           </footer>
 
         </main>
